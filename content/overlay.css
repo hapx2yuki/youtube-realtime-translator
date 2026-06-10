@@ -1,0 +1,70 @@
+/* overlay.css
+   YouTube リアルタイム日本語字幕のオーバーレイ用スタイル。
+   クラス名はすべて ytrt- プレフィックス（ネイティブ字幕と衝突させない）。 */
+
+/* 字幕コンテナ: プレイヤー下部中央、コントロールバーより上 */
+.ytrt-overlay {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 80%;
+  text-align: center;
+  pointer-events: none; /* プレイヤー操作を妨げない */
+  z-index: 60;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* 表示状態 */
+.ytrt-overlay.ytrt-visible {
+  opacity: 1;
+}
+
+/* フェードアウト中（hide 時にゆっくり消す） */
+.ytrt-overlay.ytrt-fading {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+/* 日本語字幕: すりガラス（ブラー）背景＋白文字
+   font-size は JS から設定値（px）を反映する */
+.ytrt-subtitle-ja {
+  display: inline-block;
+  color: #ffffff;
+  background-color: rgba(20, 20, 22, 0.58);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 6px 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+/* 原文（英語）: 日本語の下に淡色で表示
+   font-size は JS から 0.7 倍サイズを反映する */
+.ytrt-subtitle-en {
+  display: inline-block;
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.78);
+  background-color: rgba(20, 20, 22, 0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+  font-weight: 400;
+  padding: 3px 12px;
+  border-radius: 9px;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+/* 原文非表示用（en が null、または showOriginal が false のとき） */
+.ytrt-hidden {
+  display: none;
+}

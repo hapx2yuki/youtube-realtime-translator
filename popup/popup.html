@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube リアルタイム日本語字幕</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- ヘッダー: アプリ名 + メインスイッチ -->
+  <header class="header">
+    <div class="app-id">
+      <svg class="app-icon" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="bg" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FF3B30"/>
+            <stop offset="1" stop-color="#DD0000"/>
+          </linearGradient>
+        </defs>
+        <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+        <g stroke="#FFFFFF" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M41 36 L64 65 M87 36 L64 65 L64 95" fill="none"/>
+        </g>
+      </svg>
+      <div class="app-titles">
+        <h1>YouTube 日本語字幕</h1>
+        <p>リアルタイム翻訳と議事録</p>
+      </div>
+    </div>
+    <label class="switch" aria-label="翻訳字幕を有効にする">
+      <input type="checkbox" id="enabled-toggle">
+      <span class="knob"></span>
+    </label>
+  </header>
+
+  <!-- 設定カード -->
+  <section class="card">
+    <div class="row">
+      <span class="row-label">原文（英語）も表示</span>
+      <label class="switch switch-sm" aria-label="原文（英語）も表示">
+        <input type="checkbox" id="show-original-toggle">
+        <span class="knob"></span>
+      </label>
+    </div>
+    <div class="separator"></div>
+    <div class="row row-column">
+      <div class="row-top">
+        <span class="row-label">字幕サイズ</span>
+        <span class="row-value" id="font-size-value">20 px</span>
+      </div>
+      <input type="range" id="font-size-input" min="12" max="48" step="1">
+    </div>
+  </section>
+
+  <!-- 議事録ログ -->
+  <section class="logs">
+    <div class="logs-header">
+      <h2>議事録</h2>
+      <button id="clear-all-btn" class="text-btn danger">すべて削除</button>
+    </div>
+    <div id="log-list"></div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

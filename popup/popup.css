@@ -1,0 +1,313 @@
+/* popup.css — Apple ライクなミニマルデザイン（YouTube レッドのアクセント） */
+
+:root {
+  color-scheme: light dark;
+  --accent: #ff3b30;
+  --accent-deep: #dd0000;
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --text: #1d1d1f;
+  --text-secondary: #86868b;
+  --separator: rgba(0, 0, 0, 0.07);
+  --switch-off: rgba(120, 120, 128, 0.16);
+  --tonal: rgba(255, 59, 48, 0.10);
+  --thumb-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #ff453a;
+    --bg: #1c1c1e;
+    --card: #2c2c2e;
+    --text: #f5f5f7;
+    --text-secondary: #98989d;
+    --separator: rgba(255, 255, 255, 0.08);
+    --switch-off: rgba(120, 120, 128, 0.32);
+    --tonal: rgba(255, 69, 58, 0.16);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 340px;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* ---- ヘッダー ---- */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.app-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(221, 0, 0, 0.30);
+}
+
+.app-titles h1 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.app-titles p {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+
+/* ---- iOS 風スイッチ ---- */
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch .knob {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background: var(--switch-off);
+  transition: background 0.25s ease;
+  cursor: pointer;
+}
+
+.switch .knob::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: var(--thumb-shadow);
+  transition: transform 0.25s cubic-bezier(0.3, 0.9, 0.4, 1.2);
+}
+
+.switch input:checked + .knob {
+  background: var(--accent);
+}
+
+.switch input:checked + .knob::after {
+  transform: translateX(18px);
+}
+
+.switch-sm {
+  width: 40px;
+  height: 24px;
+}
+
+.switch-sm .knob::after {
+  width: 20px;
+  height: 20px;
+}
+
+.switch-sm input:checked + .knob::after {
+  transform: translateX(16px);
+}
+
+/* ---- 設定カード ---- */
+
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 0 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 8px 0;
+}
+
+.row-column {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding-bottom: 14px;
+}
+
+.row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.row-label {
+  font-size: 13px;
+}
+
+.row-value {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.separator {
+  height: 1px;
+  background: var(--separator);
+}
+
+/* ---- スライダー ---- */
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--fill, 25%), var(--switch-off) var(--fill, 25%), var(--switch-off) 100%);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: var(--thumb-shadow);
+  cursor: pointer;
+}
+
+/* ---- 議事録ログ ---- */
+
+.logs-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 2px;
+  margin-bottom: 8px;
+}
+
+.logs-header h2 {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-secondary);
+}
+
+.log-item {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.log-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.1px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.log-meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.log-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ---- ボタン ---- */
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.btn-tonal {
+  flex: 1;
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: var(--tonal);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  transition: opacity 0.15s ease;
+}
+
+.btn-tonal:hover {
+  opacity: 0.75;
+}
+
+.text-btn {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 7px 10px;
+  border-radius: 9px;
+  transition: background 0.15s ease;
+}
+
+.text-btn:hover {
+  background: var(--separator);
+}
+
+.text-btn.danger {
+  color: var(--accent);
+}
+
+.text-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---- 空状態 ---- */
+
+.empty-message {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 26px 16px;
+  background: var(--card);
+  border-radius: 14px;
+}
